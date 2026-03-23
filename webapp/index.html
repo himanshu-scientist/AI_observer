@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Observer - Enterprise AI Monitoring</title>
+  <link rel="stylesheet" href="/webapp/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <nav><h1>AI Observer</h1><span>Enterprise AI Monitoring Platform</span></nav>
+  <div class="container">
+    <aside class="sidebar">
+      <ul>
+        <li><a href="#" data-section="home" class="active">Home</a></li>
+        <li><a href="#" data-section="ingest">Model Inference</a></li>
+        <li><a href="#" data-section="metrics">Metrics & Drift</a></li>
+        <li><a href="#" data-section="governance">Governance</a></li>
+        <li><a href="#" data-section="quality">Data Quality</a></li>
+        <li><a href="#" data-section="alerts">Alerts</a></li>
+        <li><a href="#" data-section="cost">Cost Tracking</a></li>
+        <li><a href="#" data-section="registry">Model Registry</a></li>
+        <li><a href="#" data-section="health">Health Check</a></li>
+      </ul>
+    </aside>
+    <main class="content">
+      <section id="home" class="section active">
+        <h2>AI Observer Dashboard</h2>
+        <div class="dashboard">
+          <div class="stat-card">
+            <h3>Models Monitored</h3>
+            <div class="stat-number" id="modelsCount">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Inferences Today</h3>
+            <div class="stat-number" id="inferencesCount">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Active Alerts</h3>
+            <div class="stat-number" id="alertsCount">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Total Cost</h3>
+            <div class="stat-number" id="costTotal">$0.00</div>
+          </div>
+        </div>
+        <div class="charts">
+          <div class="chart-container">
+            <h3>Model Performance Trends</h3>
+            <canvas id="performanceChart"></canvas>
+          </div>
+          <div class="chart-container">
+            <h3>Data Drift Detection</h3>
+            <canvas id="driftChart"></canvas>
+          </div>
+        </div>
+        <div class="recent-activity">
+          <h3>Recent Models</h3>
+          <table id="recentModelsTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Version</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="3">No models registered yet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="quick-actions">
+          <h3>Quick Actions</h3>
+          <button onclick="showSection('registry')">Register New Model</button>
+          <button onclick="showSection('ingest')">Ingest Inference Data</button>
+          <button onclick="showSection('metrics')">View Detailed Metrics</button>
+        </div>
+      </section>
+        <h2>Model Inference Ingest</h2>
+        <label>Model ID <input id="modelId" type="number" value="1" /></label>
+        <label>Predicted Label <input id="predictedLabel" type="text" value="A" /></label>
+        <label>True Label <input id="trueLabel" type="text" value="A" /></label>
+        <label>Confidence <input id="confidence" type="number" step="0.01" value="0.85" /></label>
+        <label>Latency ms <input id="latencyMs" type="number" step="0.1" value="12.4" /></label>
+        <button id="ingestBtn">Ingest Inference</button>
+        <pre id="ingestResult"></pre>
+      </section>
+
+      <section id="metrics" class="section">
+        <h2>Metrics & Drift</h2>
+        <button id="perfBtn">Get Performance & Drift</button>
+        <pre id="metricsResult"></pre>
+      </section>
+
+      <section id="governance" class="section">
+        <h2>Governance Policy</h2>
+        <label>Type <select id="policyType"><option value="accuracy">accuracy</option><option value="drift">drift</option></select></label>
+        <label>Threshold <input id="policyThreshold" type="number" step="0.01" value="0.8" /></label>
+        <button id="createPolicyBtn">Create Policy</button>
+        <button id="listPoliciesBtn">List Policies</button>
+        <button id="evalPolicyBtn">Evaluate Compliance</button>
+        <pre id="policyResult"></pre>
+      </section>
+
+      <section id="quality" class="section">
+        <h2>Data Quality & Feature Drift</h2>
+        <button id="dataQualityBtn">Check Data Quality</button>
+        <label>Feature Name <input id="featureName" type="text" value="confidence" /></label>
+        <button id="featureDriftBtn">Check Feature Drift</button>
+        <pre id="metricsResult"></pre>
+      </section>
+
+      <section id="alerts" class="section">
+        <h2>Alerts</h2>
+        <label>Metric <select id="alertMetric"><option value="missing_true_label">missing_true_label</option><option value="missing_pred_label">missing_pred_label</option><option value="drift_score">drift_score</option><option value="accuracy">accuracy</option></select></label>
+        <label>Operator <select id="alertOperator"><option value=">">&gt;</option><option value="<">&lt;</option></select></label>
+        <label>Threshold <input id="alertThreshold" type="number" step="0.01" value="0.1" /></label>
+        <button id="alertRuleBtn">Create Alert Rule</button>
+        <button id="listAlertBtn">List Alert Rules</button>
+        <button id="evalAlertBtn">Evaluate Alerts</button>
+        <pre id="policyResult"></pre>
+      </section>
+
+      <section id="cost" class="section">
+        <h2>Cost Tracking</h2>
+        <label>Inference Count <input id="costCount" type="number" value="10" /></label>
+        <label>CPU ms <input id="costCpu" type="number" step="0.1" value="200" /></label>
+        <label>Total Cost <input id="costValue" type="number" step="0.01" value="0.50" /></label>
+        <button id="costRecordBtn">Record Cost</button>
+        <button id="costSummaryBtn">Get Summary</button>
+        <pre id="costResult"></pre>
+      </section>
+
+      <section id="registry" class="section">
+        <h2>Model Registry</h2>
+        <label>Name <input id="modelName" type="text" value="my_model" /></label>
+        <label>Version <input id="modelVersion" type="text" value="1.0" /></label>
+        <label>Description <input id="modelDesc" type="text" value="A test model" /></label>
+        <label>Metadata (JSON) <input id="modelMeta" type="text" value="{}" /></label>
+        <button id="createModelBtn">Register Model</button>
+        <button id="listModelsBtn">List Models</button>
+        <pre id="modelResult"></pre>
+      </section>
+
+      <section id="health" class="section">
+        <h2>Health Check</h2>
+        <button id="healthBtn">Check Service Health</button>
+        <pre id="healthResult"></pre>
+      </section>
+    </main>
+  </div>
+
+  <script src="/webapp/app.js"></script>
+</body>
+</html>
